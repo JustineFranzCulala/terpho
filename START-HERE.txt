@@ -1,0 +1,123 @@
+MOBILE NAVIGATION: Tap Menu for screens. Tap your username for account options.
+ADMIN: User logins is inside the username/account menu.
+
+TERPHO HRIS - SIMPLE USER GUIDE
+
+OPEN THE WEBSITE
+1. Open XAMPP Control Panel.
+2. Start Apache and MySQL.
+3. In Chrome or Edge, visit http://localhost/terpho_hris/.
+4. Sign in using your website username and password.
+
+ADMIN: HOW TO CREATE AN EMPLOYEE ACCOUNT
+1. Sign in as administrator.
+2. Click Employee records in the sidebar.
+3. Click + Add record.
+4. Enter the employee's unique Employee_ID and actual details.
+5. Click Save record. Remember the Employee_ID.
+6. Click User logins at the top of the page.
+7. Enter a new username and a private password of at least 10 characters.
+8. Enter the exact Employee ID from step 4.
+9. Click Save user login.
+10. Sign out and test the new employee username/password.
+
+EXAMPLE: Employee_ID = EMP1001; username = employee_demo01.
+Choose unused values. These examples do not create records automatically.
+
+ADMIN: LINK AN EXISTING LOGIN OR RESET ITS PASSWORD
+1. Open User logins.
+2. Find the username and click Edit login.
+3. Enter the correct Employee ID.
+4. Leave Password blank to keep it, or enter a new password to reset it.
+5. Click Save user login. Ask the employee to sign out/sign in again.
+
+EMPLOYEE: ENROLL YOUR FACE
+1. Sign in with your linked employee login and open Face enrollment.
+2. Confirm your employee profile is linked and check the consent box.
+3. Click Open camera and enroll and allow camera permission.
+4. Have the actual employee face the camera.
+5. Click Capture and enroll and wait for confirmation.
+6. Ask HR to remove the old enrollment before replacing it.
+7. Ask HR to remove an enrollment you no longer need.
+
+EMPLOYEE: TIME IN AND TIME OUT
+1. Sign in with the linked employee login.
+2. Open Time in / time out and allow camera permission.
+3. Click Verify and time in to begin the shift.
+4. Look straight, make the small head turn shown by YOUR LEFT/RIGHT,
+   hold when Position found appears, then look straight again.
+5. Wait for the timestamp confirmation.
+6. At the end of the shift, click Verify and time out and repeat the check.
+7. Click Sign out afterward to end your website login session.
+IMPORTANT: Sign out does NOT record attendance time out.
+
+EMPLOYEE: VIEW OWN RECORDS
+1. Expand My records.
+2. Choose My profile, My attendance, or My payslips.
+3. Use Search, Previous, or Next if needed.
+4. Open My attendance summary to choose dates and view totals.
+5. Request corrections from HR; employees cannot edit/delete these records.
+
+EMPLOYEE: REQUEST LEAVE
+1. Open Leave notice.
+2. Enter From and To dates and a reason.
+3. Click Submit leave notice.
+4. Return later to see Pending, Approved, or Rejected.
+
+ADMIN: REVIEW LEAVE
+1. Open Leave review and read the request.
+2. Click Approve #ID or Reject #ID for a Pending request.
+3. Check the updated status. Approved leave affects absence totals.
+
+ADMIN: WORK SCHEDULE AND HOLIDAYS
+1. Open Work schedule and enter the actual shift start/end and grace period.
+2. Workdays use 1=Monday through 7=Sunday, separated by commas.
+3. Click Save schedule.
+4. Open Holiday calendar to add/update a date, name, type, and source.
+5. Click Save holiday. Use Remove date to delete a calendar date.
+
+ADMIN: ATTENDANCE SUMMARY AND CORRECTIONS
+1. Open Attendance summary, select an employee and date range.
+2. Click View totals.
+3. If an open entry needs correction, enter the actual time out and a reason.
+4. Click Save attendance correction.
+
+ADMIN: MANUALLY DELETE ATTENDANCE
+1. Open http://localhost/phpmyadmin/ and select db_terpho.
+2. Search tbl_attendance for the exact employee/date and note the row id.
+3. Delete the matching app_clock row whose attendance_id equals that id.
+4. Delete the selected tbl_attendance row and refresh the website.
+5. Delete only the intended records; do not Empty an entire table.
+Back up data first if it must be recoverable. Direct database changes are not
+recorded automatically in the application's audit history.
+
+ADMIN: PREPARE AND SEND A PAYSLIP
+1. Open Payslip distribution, then Open payslip records.
+2. Add/edit the correct employee's HR-reviewed salary amounts and save.
+3. Note the payslip database record id.
+4. Configure the company SMTP sender and reachable URL in Email delivery.
+5. Have the employee verify the email saved in their profile.
+6. Open Payslip distribution and enter the payslip record id.
+7. Confirm HR review and click Queue individual payslip email.
+8. Open Email delivery and click Send next queued email.
+Queued means waiting. Sent means accepted by SMTP, not confirmed inbox delivery.
+Automatic salary calculation is not implemented.
+
+EMPLOYEE: VERIFY EMAIL
+1. Have HR save your correct email in your profile.
+2. On Overview, click Verify my email.
+3. Ask HR to send the queued message.
+4. While signed in to your own account, open its verification link within 24 hours.
+
+BOTH ROLES: CHANGE PASSWORD
+1. Click Change password.
+2. Enter the current password and a new password of at least 10 characters.
+3. Click Update password. Forgotten employee passwords can be reset by admin.
+
+IF THE PAGE LOOKS OLD OR BLANK
+1. Use Chrome/Edge and http://localhost/terpho_hris/.
+2. Press Ctrl + Shift + R.
+3. Confirm Apache and MySQL are running.
+4. Camera access requires localhost or HTTPS. Attendance needs server internet time.
+
+The complete reference, installation guide, and file inventory are in README.md.

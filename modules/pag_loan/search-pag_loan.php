@@ -1,0 +1,65 @@
+<?php 
+// required headers 
+header("Access-Control-Allow-Origin: *"); 
+header("Content-Type: application/json; charset=UTF-8"); 
+
+// include database and object files 
+include_once __DIR__.'/../../config/core.php'; 
+include_once __DIR__.'/../../config/database.php'; 
+include_once __DIR__.'/../../backend/models/pag_loan.php'; 
+
+// instantiate database and pag_loan object 
+$database = new Database(); 
+$db = $database->getConnection(); 
+
+// initialize object 
+$pag_loan = new Pag_loan($db); 
+
+// get keywords 
+$keywords=isset($_GET["s"]) ? $_GET["s"] : ""; 
+
+// query records 
+$stmt = $pag_loan->search($keywords); 
+$num = $stmt->rowCount(); 
+
+// check if more than 0 record found 
+if($num>0){ 
+ // records array 
+ $pag_loan_arr=array(); 
+ $pag_loan_arr["records"]=array(); 
+
+ // retrieve table contents 
+ while ($row = $stmt->fetch(PDO::FETCH_ASSOC)){ 
+ extract($row); 
+
+ $pag_loan_item=array( 
+ "id" => $id, 
+ "PagIbig_Loan_ID" => $PagIbig_Loan_ID, 
+ "Employee_ID" => $Employee_ID, 
+ "Loan_App_No" => $Loan_App_No, 
+ "Loan_Amount" => $Loan_Amount, 
+ "Loan_Value" => $Loan_Value, 
+ "Date_From" => $Date_From, 
+ "Date_To" => $Date_To, 
+ "Monthly_Amortization" => $Monthly_Amortization, 
+ "Status" => $Status 
+ ); 
+
+ array_push($pag_loan_arr["records"], $pag_loan_item); 
+ } 
+
+ // set response code - 200 OK 
+ http_response_code(200); 
+
+ // show data 
+ echo json_encode($pag_loan_arr); 
+} 
+
+else{ 
+ // set response code - 404 Not found 
+ http_response_code(404); 
+
+ // tell the user no records found 
+ echo json_encode(array("message" => "No PagIbig Loan records found.")); 
+} 
+?>

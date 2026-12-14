@@ -1,0 +1,9 @@
+{
+  "host": "smtp.example.com",
+  "port": 587,
+  "encryption": "starttls",
+  "sender": "hr@example.com",
+  "username": "hr@example.com",
+  "password": "use-an-app-password",
+  "base_url": "http://localhost/terpho_hris"
+}

@@ -1,0 +1,15 @@
+DirectoryIndex index.html
+
+<IfModule mod_headers.c>
+    <FilesMatch "\.(html|js|css)$">
+        Header always set Cache-Control "no-store, no-cache, must-revalidate, max-age=0"
+        Header always set Pragma "no-cache"
+        Header always set Expires "0"
+    </FilesMatch>
+</IfModule>
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^(account|account_lob|allowance_type|applicant_comments|applicant_info|attendance|attendance_pt|attendance_rfid_v1|audit|ben_de_minimis|card_id|categories|department|device_id|emp_allowance|emp_attend|emp_attend_sum|emp_attend_sum_payroll|emp_break|emp_de_minimis|emp_de_minimis_rank|emp_dept|emp_info|emp_type|eval_criteria|eval_item|holiday|id|interview_ksa|job_categ|job_offering|leave_credits|leave_logs|leave_request|leave_type|log_duration|memo|message|news|ob_logs|ob_request|ot_hrs|overtime|pag_loan|pag_loan_amort|pagibig|payroll_adjustment|payroll_bonuses|payroll_period|payslip|phil|position|provinces|requirement_checklist|requirements|schedule|schedule_daily|schedule_daily_payroll|schedule_plot|services|sss|sss_loan|sss_loan_amort|supervisor|supervisor_dept|tax|tax_semi|tblaudit|tblstart|team|team_assigned|thirteenth_month|training|user|user_type|violations|violations_class|violations_points)/([^/]+\.php)$ modules/$1/$2 [END]
+</IfModule>
+

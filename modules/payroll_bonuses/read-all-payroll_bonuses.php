@@ -1,0 +1,62 @@
+<?php 
+// required headers 
+header("Access-Control-Allow-Origin: *"); 
+header("Content-Type: application/json; charset=UTF-8"); 
+
+// include database and object files 
+include_once __DIR__.'/../../config/database.php'; 
+include_once __DIR__.'/../../backend/models/payroll_bonuses.php'; 
+
+// instantiate database and payroll_bonuses object 
+$database = new Database(); 
+$db = $database->getConnection(); 
+
+// initialize object 
+$payroll_bonuses = new Payroll_bonuses($db); 
+
+// query records 
+$stmt = $payroll_bonuses->readall(); 
+$num = $stmt->rowCount(); 
+
+// check if more than 0 record found 
+if($num>0){ 
+
+ // records array 
+ $payroll_bonuses_arr=array(); 
+ $payroll_bonuses_arr["records"]=array(); 
+
+ // retrieve table contents 
+ while ($row = $stmt->fetch(PDO::FETCH_ASSOC)){ 
+
+ extract($row); 
+
+ $payroll_bonuses_item=array( 
+ "id" => $id, 
+ "Bonus_ID" => $Bonus_ID, 
+ "Employee_ID" => $Employee_ID, 
+ "Type_of_Bonus" => $Type_of_Bonus, 
+ "Bonus_Description" => $Bonus_Description, 
+ "Amount" => $Amount, 
+ "Remarks" => $Remarks, 
+ "Status" => $Status 
+ ); 
+
+ array_push($payroll_bonuses_arr["records"], $payroll_bonuses_item); 
+ } 
+
+ // set response code - 200 OK 
+ http_response_code(200); 
+
+ // show data in json format 
+ echo json_encode($payroll_bonuses_arr); 
+} 
+
+else{ 
+
+ // set response code - 404 Not found 
+ http_response_code(404); 
+
+ // tell no records found 
+ echo json_encode(array("message" => "No Payroll Bonus records found.")); 
+} 
+?>

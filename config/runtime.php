@@ -1,6 +1,10 @@
 <?php
 date_default_timezone_set('Asia/Manila');
 function appSession() {
+    $storage=__DIR__.'/../storage';
+    if(!is_dir($storage) && !@mkdir($storage,0755,true) && !is_dir($storage)){
+        appJson(['message'=>'Server storage directory is unavailable. Create a writable storage folder on the hosting account.'],503);
+    }
     if (session_status() !== PHP_SESSION_ACTIVE) {
         $https=(!empty($_SERVER['HTTPS']) && strtolower((string)$_SERVER['HTTPS'])!=='off') || (int)($_SERVER['SERVER_PORT']??0)===443;
         $remote=$_SERVER['REMOTE_ADDR']??'';
